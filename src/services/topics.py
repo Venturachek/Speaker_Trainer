@@ -1,4 +1,4 @@
-from src.schemas.topics import TopicsAdd
+from src.schemas.topics import TopicsAdd, TopicsPatch
 from src.services.base import BaseService
 
 
@@ -22,6 +22,6 @@ class TopicsService(BaseService):
         await self.db.commit()
 
 
-    async def patch_topic(self, topic_id: int, data: TopicsAdd):
-        await self.db.topics.edit(id=topic_id, data=data)
+    async def patch_topic(self, topic_id: int, data: TopicsPatch):
+        await self.db.topics.patch(id=topic_id, data=data)
         await self.db.commit()
