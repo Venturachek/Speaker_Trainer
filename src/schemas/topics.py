@@ -17,3 +17,8 @@ class TopicsAdd(BaseModel):
     name: str
     theme: Themes
     description: Optional[str] = None
+
+class TopicsPatch(BaseModel):
+    name: Optional[str] = None
+    theme: Optional[Themes] = None
+    description: Optional[str] = None
